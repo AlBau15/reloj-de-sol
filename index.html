@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reloj de sol</title>
-<meta name="claude:search" content="Reloj de sol interactivo que calcula la posición del sol y dibuja la sombra sobre la carátula. Muestra la hora solar y la hora oficial en varias ciudades de México, con controles de fecha y hora, instrucciones de uso y medidas para construir uno. Fondo que cambia de cielo diurno a nocturno. También: sundial, simulador de sombra solar.">
+<meta name="claude:search" content="Reloj de sol interactivo que calcula la posición del sol y dibuja la sombra sobre la carátula. Muestra la hora solar y la hora oficial en varias ciudades de México, con controles de fecha y hora, instrucciones de uso, un modo brújula para usar el celular como reloj de sol físico y medidas para construir uno. Fondo que cambia de cielo diurno a nocturno. También: sundial, simulador de sombra solar.">
 <meta name="description" content="Reloj de sol interactivo: mira la sombra y la hora solar en varias ciudades de México, y aprende a leerlo y a construir uno.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@600&display=swap">
 <style>
@@ -38,7 +38,7 @@ button{font-weight:700;cursor:pointer}button[aria-pressed=true]{background:var(-
 <label class="w"><span>Hora oficial: <b id="clock"></b></span><input type="range" id="min" min="0" max="1439" step="1"></label>
 <label>Ciudad<select id="city"></select></label>
 <label>Fecha<input type="date" id="date"></label>
-<button type="button" id="now">Ahora</button><button type="button" id="play">Ver el día</button>
+<button type="button" id="now">Ahora</button><button type="button" id="play">Ver el día</button><button type="button" class="w" id="fis">Usar como reloj físico</button>
 </form></div></section>
 
 <style>
@@ -63,6 +63,12 @@ ol{margin:10px 0 0;padding-left:1.3em;max-width:65ch}li{padding:4px 0}li::marker
 <li><b>Mueve la barra o cambia la fecha</b> para ver la sombra a otra hora o en otra época del año.</li>
 <li><b>Toca «Ver el día»</b> para ver la sombra avanzar desde que amanece hasta que atardece.</li>
 <li><b>Lee la hora</b> donde la línea roja llega a los números. Por la tarde, las 16:00 están en el 4.</li></ol></div>
+<div><h2>Úsalo como reloj físico</h2><ol>
+<li><b>Toca «Usar como reloj físico»</b> y permite el sensor de movimiento si te lo pide.</li>
+<li><b>Acuesta el celular</b> en una mesa, en posición vertical y lejos de metales, imanes y bocinas.</li>
+<li><b>Gíralo hasta que la aguja llegue arriba.</b> La sombra se mueve mientras lo giras o inclinas, como en uno de madera.</li>
+<li><b>Lee la hora</b> cuando diga «Alineado». Si prefieres no girarlo, activa «Que la carátula gire sola».</li></ol>
+<p>Si no hay brújula, puedes alinearlo con la sombra de un lápiz: ahí mismo te dice cómo. Si la aguja se va de lado, mueve el celular en forma de ocho.</p></div>
 <div><h2>Qué ves en la carátula</h2><dl class="key">
 <div><dt><i style="background:var(--sun);width:18px;height:18px;border-radius:50%"></i></dt><dd><b>Sol.</b> Indica de qué lado llega la luz. De noche desaparece y no hay sombra.</dd></div>
 <div><dt><i style="background:#b87a2c;width:6px;height:22px"></i></dt><dd><b>Triángulo.</b> Lo ves desde arriba. Su lado inclinado hace la sombra y sube hacia el norte.</dd></div>
@@ -77,13 +83,30 @@ ol{margin:10px 0 0;padding-left:1.3em;max-width:65ch}li{padding:4px 0}li::marker
 <div><h2>Pon el tuyo mirando al norte</h2><p id="norte"></p><p>También puedes usar la brújula del celular con la opción de norte verdadero. Coloca el reloj a nivel, con las 12 hacia el norte. Nunca mires directamente al sol.</p></div>
 <div><h2>Hazlo en madera</h2><p>Hay un diseño de 18 cm para la ciudad de Veracruz, con plantillas en tamaño real. Imprímelas al 100 % y comprueba con regla la barra de 50 mm.</p><p><a href="https://albau15.github.io/reloj-de-sol/madera/plantillas.pdf">Abrir las plantillas (PDF)</a></p><p><a href="https://github.com/AlBau15/reloj-de-sol">Ver el proyecto en GitHub</a></p></div>
 </section>
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--sky);color:var(--ink);overflow:auto}
+.fw{min-height:100%;max-width:560px;margin:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:10px}
+.fw header{display:flex;justify-content:space-between;align-items:center;gap:16px}.fw header button{width:auto;padding:0 18px}
+#fd{display:block;width:min(100%,54vh);margin:auto}#fd text{font:700 17px "Alegreya Sans",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--cut)}#fd .n{fill:var(--ink)}
+.fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px}.fr b{display:block;font:600 34px/1.1 Alegreya,Georgia,serif;font-variant-numeric:tabular-nums}
+#fs{min-height:3em}.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}.chk input{width:22px;min-height:22px;accent-color:var(--mark)}
+</style>
+<dialog id="fx" aria-labelledby="ft"><div class="fw">
+<header><h2 id="ft">Reloj físico</h2><button type="button" id="fc">Cerrar</button></header>
+<svg id="fd" viewBox="-206 -206 412 412" role="img" aria-label="Carátula que sigue la posición del celular"></svg>
+<p id="fs"></p>
+<div class="fr"><div>El reloj marca<b id="fh"></b></div><div>En hora oficial<b id="fo"></b></div></div>
+<label class="chk" id="fal"><input type="checkbox" id="fa">Que la carátula gire sola</label>
+<button type="button" id="fn"></button>
+<p id="fl"><a href="https://albau15.github.io/reloj-de-sol/">Abrir la versión con brújula</a> en Safari o Chrome.</p>
+</div></dialog>
 <p style="margin-top:36px">Por @A3B6M9</p>
 </main>
 <script>
 {
 const $=i=>document.getElementById(i),R=Math.PI/180,S=x=>Math.sin(x*R),C=x=>Math.cos(x*R);
-// nombre, latitud, longitud, diferencia con UTC (sin horario de verano)
-const cities=[['Veracruz',19.18,-96.14,-6],['Ciudad de México',19.43,-99.13,-6],['Guadalajara',20.67,-103.35,-6],['Monterrey',25.67,-100.31,-6],['Mérida',20.97,-89.62,-6],['Oaxaca',17.06,-96.72,-6],['Cancún',21.16,-86.85,-5],['Hermosillo',29.07,-110.96,-7]];
+// nombre, latitud, longitud, diferencia con UTC (sin horario de verano), declinación magnética en 2027 (este +, modelo WMM2025)
+const cities=[['Veracruz',19.18,-96.14,-6,2.5],['Ciudad de México',19.43,-99.13,-6,3.9],['Guadalajara',20.67,-103.35,-6,5.5],['Monterrey',25.67,-100.31,-6,4.3],['Mérida',20.97,-89.62,-6,-1.2],['Oaxaca',17.06,-96.72,-6,2.9],['Cancún',21.16,-86.85,-5,-2.8],['Hermosillo',29.07,-110.96,-7,8.7]];
 const st={city:0,date:'',min:0,live:true};
 let playing=0,days={};
 const p2=n=>String(n).padStart(2,'0');
@@ -110,20 +133,26 @@ function day(date,c){
 function nowIn(c){const d=new Date(Date.now()+c[3]*36e5);return{date:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes()}}
 const O=110,G=130,rim=r=>a=>{const b=O*Math.cos(a),k=b+Math.sqrt(b*b-O*O+r*r);return[k*Math.sin(a),O-k*Math.cos(a)]};
 const ray=(H,lat)=>Math.atan2(S(lat)*S(H),C(H));
+// Carátula: v es la dirección del sol vista desde ella (x derecha, y arriba, z hacia fuera)
+function face(v,lat,id,rot=0,extra=''){
+  const ok=v.z>.018;let g=`<defs><clipPath id="${id}"><circle r="170"/></clipPath></defs><circle r="176" cy="5" fill="#0003"/><g transform="rotate(${rot})"><circle r="172" fill="var(--stone)" stroke="var(--cut)" stroke-opacity=".35" stroke-width="2"/>`,h=null;
+  const k=G*Math.tan(lat*R)/v.z,tx=-v.x*k,ty=G-v.y*k;
+  if(ok)g+=`<path clip-path="url(#${id})" d="M0 ${O}L0 ${O-G}L${tx} ${O-ty}Z" fill="var(--shade)" fill-opacity=".45"/>`;
+  for(let q=24;q<=72;q++){const a=ray(q*3.75-180,lat),[x,y]=rim(168)(a),[u,w]=rim(q%2?162:155)(a);
+    if(q%4)g+=`<path d="M${u} ${w}L${x} ${y}" stroke="var(--cut)" stroke-opacity=".5" stroke-width="${q%2?.8:1.4}"/>`;
+    else{const n=q/4,[i,j]=rim(128)(a),[l,m]=rim(152)(a);g+=`<path d="M0 ${O}L${i} ${j}" stroke="var(--cut)" stroke-opacity=".55"/><text x="${l}" y="${m}">${n>12?n-12:n}</text>`}}
+  if(ok){const a=Math.atan2(tx,ty),[x,y]=rim(168)(a);h=12+Math.atan2(Math.sin(a)/S(lat),Math.cos(a))/R/15;g+=`<path d="M0 ${O}L${x} ${y}" stroke="var(--mark)" stroke-width="2.5"/>`}
+  g+=`<path d="M-4 ${O}L4 ${O}L3 ${O-G}L-3 ${O-G}Z" fill="#b87a2c" stroke="#6b4210"/><circle cy="${O}" r="5" fill="#6b4210"/>${extra}`;
+  if(v.z>-.015)g+=`<g transform="rotate(${Math.atan2(v.x,v.y)/R})"><circle cy="-188" r="15" fill="var(--sun)" stroke="#fff" stroke-width="2"/></g>`;
+  return{svg:g+'</g>',h};
+}
+const N='<text class="n" y="-192">N</text>';
 function draw(){
   const c=cities[st.city],lat=c[1];
   if(st.live)Object.assign(st,nowIn(c));
   const s=sun(st.date,st.min,c),d=day(st.date,c),ok=s.alt>1,isUp=s.alt>-.833;
   document.documentElement.className=!isUp?'night':s.alt<10?'low':'';
-  let g='<defs><clipPath id="cp"><circle r="170"/></clipPath></defs><circle r="176" cy="5" fill="#0003"/><circle r="172" fill="var(--stone)" stroke="var(--cut)" stroke-opacity=".35" stroke-width="2"/>';
-  if(ok){const k=G*Math.tan(lat*R)/s.up;g+=`<path clip-path="url(#cp)" d="M0 ${O}L0 ${O-G}L${-s.ea*k} ${O-G+s.no*k}Z" fill="var(--shade)" fill-opacity=".45"/>`}
-  for(let q=24;q<=72;q++){const a=ray(q*3.75-180,lat),[x,y]=rim(168)(a),[u,v]=rim(q%2?162:155)(a);
-    if(q%4)g+=`<path d="M${u} ${v}L${x} ${y}" stroke="var(--cut)" stroke-opacity=".5" stroke-width="${q%2?.8:1.4}"/>`;
-    else{const h=q/4,[i,j]=rim(128)(a),[l,m]=rim(152)(a);g+=`<path d="M0 ${O}L${i} ${j}" stroke="var(--cut)" stroke-opacity=".55"/><text x="${l}" y="${m}">${h>12?h-12:h}</text>`}}
-  if(ok){const[x,y]=rim(168)(ray(s.H,lat));g+=`<path d="M0 ${O}L${x} ${y}" stroke="var(--mark)" stroke-width="2.5"/>`}
-  g+=`<path d="M-4 ${O}L4 ${O}L3 ${O-G}L-3 ${O-G}Z" fill="#b87a2c" stroke="#6b4210"/><circle cy="${O}" r="5" fill="#6b4210"/><text class="n" y="-192">N</text>`;
-  if(isUp)g+=`<g transform="rotate(${s.az})"><circle cy="-188" r="15" fill="var(--sun)" stroke="#fff" stroke-width="2"/></g>`;
-  $('dial').innerHTML=g;
+  $('dial').innerHTML=face({x:s.ea,y:s.no,z:s.up},lat,'cp',0,N).svg;
   $('solar').textContent=ok?hm(s.solar):'Sin sombra';
   $('msg').textContent=ok?`El sol está a ${Math.round(s.alt)}° sobre el horizonte.`:isUp?'El sol está justo en el horizonte y la sombra no alcanza a leerse.':st.min<d.rise?`Es de noche. El sol sale a las ${hm(d.rise)}.`:'Ya es de noche. Mueve la hora para ver la sombra del día.';
   $('clock').textContent=hm(st.min);$('min').value=st.min;$('min').setAttribute('aria-valuetext',hm(st.min));$('date').value=st.date;$('city').value=st.city;
@@ -148,6 +177,60 @@ $('play').onclick=()=>{
   st.live=false;const d=day(st.date,cities[st.city]);if(st.min<d.rise||st.min>=d.set-5)st.min=d.rise;
   playing=setInterval(()=>{st.min+=2;if(st.min>=day(st.date,cities[st.city]).set)stop();draw()},40);draw()};
 setInterval(()=>{if(st.live)draw()},5000);
+
+// Modo reloj físico: la brújula y la inclinación del celular mueven el sol sobre la carátula
+let sen=null,modo='',last=0,wait=0,lock=null;
+const unit=v=>{const m=Math.hypot(...v)||1;return v.map(x=>x/m)};
+function onO(e){
+  let al=e.alpha;const w=e.webkitCompassHeading;
+  if(typeof w==='number'&&w>=0)al=360-w;else if(!e.absolute&&e.type!=='deviceorientationabsolute')return;
+  if(al==null||e.beta==null||e.gamma==null)return;
+  const a=al,b=e.beta,g=e.gamma;
+  const n=[C(g)*S(a)+C(a)*S(b)*S(g),C(a)*C(b),S(a)*S(g)-C(a)*C(g)*S(b)],u=[-C(b)*S(g),S(b),C(b)*C(g)];
+  sen=sen?{n:unit(sen.n.map((x,i)=>x*.8+n[i]*.2)),u:unit(sen.u.map((x,i)=>x*.8+u[i]*.2))}:{n,u};
+  modo='brujula';if(performance.now()-last>50)fisico();
+}
+function fisico(){
+  if(!$('fx').open)return;last=performance.now();
+  if(st.live)Object.assign(st,nowIn(cities[st.city]));
+  const c=cities[st.city],s=sun(st.date,st.min,c),d=day(st.date,c),adj=c[3]*60-4*c[2]-d.eot,noche=s.alt<=1;
+  let v={x:s.ea,y:s.no,z:s.up},f,t;
+  if(modo==='brujula'){
+    const{n,u}=sen,e=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]],D=c[4];
+    const dev=(x,y,z)=>{const X=x*C(D)-y*S(D),Y=x*S(D)+y*C(D);return[0,1,2].map(i=>X*e[i]+Y*n[i]+z*u[i])};
+    const no=dev(0,1,0),th=Math.atan2(no[0],no[1])/R,tilt=Math.acos(Math.max(-1,Math.min(1,u[2])))/R,g=Math.round(Math.abs(th));
+    if($('fa').checked){f=face(v,c[1],'cf',th,N);t='La carátula ya apunta al norte. Lee la hora donde llega la línea roja.'}
+    else{const q=dev(v.x,v.y,v.z);v={x:q[0],y:q[1],z:q[2]};
+      f=face(v,c[1],'cf',0,`<path d="M-9 -204L9 -204L0 -190Z" fill="var(--ink)"/><g transform="rotate(${th})"><path d="M0 -188L-11 -160L11 -160Z" fill="var(--mark)" stroke="#fff" stroke-width="1.5"/></g>`);
+      t=g>4?`Gira el celular ${g}° a la ${th>0?'derecha':'izquierda'} hasta que la aguja roja llegue arriba.`:'Alineado. Lee la hora donde llega la línea roja.'}
+    if(tilt>5)t=`Acuéstalo más: está inclinado ${Math.round(tilt)}°.`;
+    if(screen.orientation&&screen.orientation.angle)t='Pon la pantalla en posición vertical para que la brújula coincida.';
+  }else{
+    const az=Math.atan2(v.x,v.y)/R;
+    f=face(v,c[1],'cf',0,N+(noche?'':`<g transform="rotate(${az+180})"><path d="M0 0L0 -112" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 6"/><path d="M-9 -110L9 -110L0 -130Z" fill="var(--ink)"/></g><circle r="6" fill="var(--ink)"/>`));
+    t=modo==='espera'?'Buscando la brújula…':'Aquí no hay brújula disponible. Acuesta el celular al sol y para un lápiz a un lado. Gira el celular hasta que la flecha punteada apunte igual que la sombra del lápiz: así la N queda al norte.';
+  }
+  if(noche)t='A esta hora no hay sombra que leer. Prueba con las 10:00 para ver cómo funciona.';
+  else if(!st.live)t=`Simulando las ${hm(st.min)}. `+(modo==='brujula'?t:'La flecha solo coincide con la sombra real usando la hora de ahora.');
+  $('fd').innerHTML=f.svg;$('fs').textContent=t;
+  const ok=f.h!=null&&!noche;$('fh').textContent=ok?hm(f.h*60):'–';$('fo').textContent=ok?hm(f.h*60+adj):'–';
+  $('fal').hidden=modo!=='brujula';$('fal').style.display=modo==='brujula'?'':'none';
+  $('fl').hidden=modo!=='manual'||/github\.io$/.test(location.hostname);
+  $('fn').textContent=st.live?'Probar con las 10:00':'Volver a la hora de ahora';
+}
+const evs=['deviceorientationabsolute','deviceorientation'];
+$('fis').onclick=async()=>{
+  stop();sen=null;modo='espera';$('fx').showModal();draw();fisico();
+  try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch{}
+  if(!$('fx').open)return;
+  evs.forEach(e=>addEventListener(e,onO));clearTimeout(wait);wait=setTimeout(()=>{if(modo==='espera'){modo='manual';fisico()}},1800);
+  try{lock=await navigator.wakeLock.request('screen')}catch{}
+};
+$('fc').onclick=()=>$('fx').close();
+$('fx').onclose=()=>{evs.forEach(e=>removeEventListener(e,onO));clearTimeout(wait);try{lock&&lock.release()}catch{}lock=null};
+$('fa').onchange=fisico;
+$('fn').onclick=()=>{if(st.live){st.live=false;st.min=600}else st.live=true;draw();fisico()};
+setInterval(()=>{if(modo!=='brujula')fisico()},5000);
 const start=x=>{try{const k=+localStorage.getItem('reloj-ciudad');if(cities[k])st.city=k}catch{}
   if(x&&cities[x.city]&&x.date)Object.assign(st,x);draw()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st}));
