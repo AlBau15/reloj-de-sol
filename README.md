@@ -10,6 +10,8 @@ Un reloj de sol en dos versiones: una página interactiva y un diseño para cons
 - **Hora oficial:** desliza la barra para ver cualquier momento del día.
 - **Ver el día:** anima la sombra desde que amanece hasta que atardece.
 - **Usar como reloj físico:** en el celular, la brújula y la inclinación mueven la sombra como en un reloj real. Gíralo hasta que la aguja llegue arriba y lee la hora. Sin brújula, se alinea con la sombra de un lápiz.
+- **Nivel de burbuja:** en el modo físico, muestra si el celular está bien acostado.
+- **Estilo:** Clásico, Digital o Madera.
 - **Ciudad:** Veracruz, Ciudad de México, Guadalajara, Monterrey, Mérida, Oaxaca, Cancún y Hermosillo.
 
 **Ábrela aquí:** https://albau15.github.io/reloj-de-sol/
