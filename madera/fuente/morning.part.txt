@@ -1,0 +1,56 @@
+partdown 3
+part "Mitad de la mañana" {
+  use g = part("gnomon.part")
+  material "Plywood" (density: 600 kg/m3)
+  color "#e3c08d"
+  made by saw
+  or made by laser, material "Plywood" (density: 600 kg/m3)
+  or made by print, material "PETG"
+
+  param mark = 0.9 mm in 0.5..1.5 mm "Grueso de las líneas"
+  param inset = 9 mm in 7..14 mm "Distancia del número al borde"
+  let half = g.across / 2
+  let leg = g.across * (1 - sqrt(0.5))
+  let gap = g.thick / 2
+  let y0 = g.start_y
+  let near_edge = half - inset
+  let near_corner = half * sqrt(2) - inset * sqrt(2)
+
+  // Half an octagon. Its straight inner edge touches the gnomon
+  sketch plan on xy {
+    outline = polygon([[-1 * gap, -half], [-1 * (half - leg), -half], [-1 * half, leg - half], [-1 * half, half - leg], [-1 * (half - leg), half], [-1 * gap, half]])
+  }
+  tabla = extrude(plan, g.thick)
+
+  // Takes the bite off the rim, by sandpaper
+  canto = chamfer(edges(tabla.top, tabla.side(edge[1]) + tabla.side(edge[2]) + tabla.side(edge[3])), 0.8 mm)
+
+  // why: lines start at this side's face of the gnomon, not at its middle, because each side's shadow comes from its own edge
+  let ang = formula(h, is: atan2(sin(g.latitude) * sin(15 deg * h), cos(15 deg * h)))
+  let reach = formula(a, is: min((near_edge - y0) / max(cos(a), 0.001), (near_edge - gap) / max(sin(a), 0.001), (near_corner - gap - y0) / (sin(a) + cos(a)), (near_corner - gap + y0) / max(sin(a) - cos(a), 0.001)))
+  let spot = formula(a, r, is: [-1 * (gap + r * sin(a)), y0 + r * cos(a)])
+  let hour = formula(h, is: stroke([spot(ang(h), 26 mm), spot(ang(h), reach(ang(h)) - 7 mm)], width: mark))
+  let half_hour = formula(h, is: stroke([spot(ang(h), reach(ang(h)) - 15 mm), spot(ang(h), reach(ang(h)) - 7 mm)], width: mark * 0.7))
+
+  // Long lines for the hours and short ones for the halves
+  sketch line_plan on tabla.top {
+    hours = hour(1) + hour(2) + hour(3) + hour(4) + hour(5) + hour(6)
+    halves = half_hour(0.5) + half_hour(1.5) + half_hour(2.5) + half_hour(3.5) + half_hour(4.5) + half_hour(5.5)
+  }
+  lineas = cut(line_plan, depth: 0.4 mm)
+  color lineas.floor + lineas.walls "#3d2416"
+
+  // One number at the end of each hour line
+  sketch number_plan on tabla.top {
+    n1 = text("11", height: 6.5 mm, font: bold, at: [spot(ang(1), reach(ang(1)))[0], spot(ang(1), reach(ang(1)))[1] - 3.25 mm], align: center)
+    n2 = text("10", height: 6.5 mm, font: bold, at: [spot(ang(2), reach(ang(2)))[0], spot(ang(2), reach(ang(2)))[1] - 3.25 mm], align: center)
+    n3 = text("9", height: 6.5 mm, font: bold, at: [spot(ang(3), reach(ang(3)))[0], spot(ang(3), reach(ang(3)))[1] - 3.25 mm], align: center)
+    n4 = text("8", height: 6.5 mm, font: bold, at: [spot(ang(4), reach(ang(4)))[0], spot(ang(4), reach(ang(4)))[1] - 3.25 mm], align: center)
+    n5 = text("7", height: 6.5 mm, font: bold, at: [spot(ang(5), reach(ang(5)))[0], spot(ang(5), reach(ang(5)))[1] - 3.25 mm], align: center)
+    n6 = text("6", height: 6.5 mm, font: bold, at: [spot(ang(6), reach(ang(6)))[0], spot(ang(6), reach(ang(6)))[1] - 3.25 mm], align: center)
+  }
+  numeros = cut(number_plan, depth: 0.4 mm)
+  color numeros.floor + numeros.walls "#3d2416"
+
+  frame underside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

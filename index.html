@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reloj de sol</title>
+<meta name="claude:search" content="Reloj de sol interactivo que calcula la posición del sol y dibuja la sombra sobre la carátula. Muestra la hora solar y la hora oficial en varias ciudades de México, con controles de fecha y hora y medidas para construir uno. Fondo que cambia de cielo diurno a nocturno. También: sundial, simulador de sombra solar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@600&display=swap">
+<style>
+:root{color-scheme:light;--sky:#8fd0ee;--ink:#0e2a3a;--field:#ffffffb8;--line:#0e2a3a40;--stone:#f3ead6;--cut:#4b3d2a;--shade:#3b3f58;--sun:#ffc21a;--mark:#c22f12}
+:root.low{--sky:#f6b48a;--ink:#3a1720;--line:#3a172040;--stone:#fbe3c4}
+:root.night{color-scheme:dark;--sky:#1a1f4a;--ink:#eef0ff;--field:#ffffff1c;--line:#ffffff40;--stone:#5d6393;--cut:#eef0ff;--mark:#ffb59f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:auto;padding:24px max(16px,4vw) 48px}
+h1,h2{font-family:Alegreya,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:32px}h2{font-size:26px}p{margin:0;max-width:65ch}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 40px;align-items:center}
+.top h1{grid-column:1/-1}
+#dial{width:100%;max-width:520px;display:block;margin:auto}
+#dial text{font:700 17px "Alegreya Sans",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--cut)}
+#dial .n{fill:var(--ink)}
+.read{font:600 clamp(44px,8vw,68px)/1 Alegreya,Georgia,serif;font-variant-numeric:tabular-nums;margin:2px 0 6px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+label{display:grid;gap:4px;font-size:15px}.w{grid-column:1/-1}
+input,select,button{font:inherit;font-size:16px;color:var(--ink);min-height:44px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 12px}
+option{color:#111;background:#fff}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--mark)}
+button{font-weight:700;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--sky)}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<section class="top"><h1>Reloj de sol</h1>
+<svg id="dial" viewBox="-206 -206 412 412" role="img" aria-label="Carátula del reloj de sol vista desde arriba, con el norte hacia arriba"></svg>
+<div><p>El reloj de sol marca</p><p class="read" id="solar">–</p><p id="msg" aria-live="off"></p>
+<form id="f">
+<label class="w"><span>Hora oficial: <b id="clock"></b></span><input type="range" id="min" min="0" max="1439" step="1"></label>
+<label>Ciudad<select id="city"></select></label>
+<label>Fecha<input type="date" id="date"></label>
+<button type="button" id="now">Ahora</button><button type="button" id="play">Ver el día</button>
+</form></div></section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:32px 0;padding:18px 0;border-block:1px solid var(--line)}
+.facts b{display:block;font:600 clamp(24px,5vw,36px)/1.1 Alegreya,Georgia,serif}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 40px}
+.two p{margin-top:10px}
+dl{margin:10px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<section class="facts"><div>Amanece<b id="rise"></b></div><div>Mediodía solar<b id="noon"></b></div><div>Atardece<b id="set"></b></div></section>
+<section class="two">
+<div><h2>De la sombra a tu reloj</h2><p>El sol no sigue la hora oficial. Para esta ciudad y esta fecha, a lo que marca la sombra hay que aplicarle:</p>
+<dl><div><dt>Por la longitud de la ciudad</dt><dd id="c1"></dd></div><div><dt>Por la órbita de la Tierra</dt><dd id="c2"></dd></div><div><dt>Ajuste total</dt><dd id="c3"></dd></div></dl></div>
+<div><h2>Medidas para construirlo</h2><p id="tri"></p><dl id="ang"></dl></div>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.PI/180,S=x=>Math.sin(x*R),C=x=>Math.cos(x*R);
+// nombre, latitud, longitud, diferencia con UTC (sin horario de verano)
+const cities=[['Veracruz',19.18,-96.14,-6],['Ciudad de México',19.43,-99.13,-6],['Guadalajara',20.67,-103.35,-6],['Monterrey',25.67,-100.31,-6],['Mérida',20.97,-89.62,-6],['Oaxaca',17.06,-96.72,-6],['Cancún',21.16,-86.85,-5],['Hermosillo',29.07,-110.96,-7]];
+const st={city:0,date:'',min:0,live:true};
+let playing=0,days={};
+const p2=n=>String(n).padStart(2,'0');
+const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return Math.floor(m/60)+':'+p2(m%60)};
+const sg=m=>(m<0?'−':'+')+Math.abs(Math.round(m))+' min';
+function sun(date,min,[,lat,lon,off]){
+  const [y,mo,d]=date.split('-').map(Number),utc=min-off*60;
+  const T=(Date.UTC(y,mo-1,d)/864e5+utc/1440+2440587.5-2451545)/36525;
+  const L=(280.46646+T*(36000.76983+T*.0003032))%360,M=357.52911+T*(35999.05029-.0001537*T),e=.016708634-T*.000042037;
+  const c=S(M)*(1.914602-T*.004817)+S(2*M)*.019993+S(3*M)*.000289,om=125.04-1934.136*T;
+  const lam=L+c-.00569-.00478*S(om),ep=23.439291-.0130042*T+.00256*C(om),dec=Math.asin(S(ep)*S(lam))/R;
+  const q=Math.tan(ep/2*R)**2;
+  const eot=4/R*(q*S(2*L)-2*e*S(M)+4*e*q*S(M)*C(2*L)-.5*q*q*S(4*L)-1.25*e*e*S(2*M));
+  const solar=utc+4*lon+eot,H=solar/4-180;
+  const up=S(lat)*S(dec)+C(lat)*C(dec)*C(H),ea=-C(dec)*S(H),no=C(lat)*S(dec)-S(lat)*C(dec)*C(H);
+  return{alt:Math.asin(up)/R,ea,no,up,solar,H,eot,az:Math.atan2(ea,no)/R};
+}
+function day(date,c){
+  const k=date+c[0];if(days.k===k)return days;
+  let rise,set,prev=sun(date,0,c).alt;
+  for(let m=1;m<1440;m++){const a=sun(date,m,c).alt;if(prev<-.833&&a>=-.833)rise=m;if(prev>=-.833&&a<-.833)set=m;prev=a}
+  const e=sun(date,720,c).eot;return days={k,rise,set,noon:720-4*c[2]-e+c[3]*60,eot:e};
+}
+function nowIn(c){const d=new Date(Date.now()+c[3]*36e5);return{date:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes()}}
+const O=110,G=130,rim=r=>a=>{const b=O*Math.cos(a),k=b+Math.sqrt(b*b-O*O+r*r);return[k*Math.sin(a),O-k*Math.cos(a)]};
+const ray=(H,lat)=>Math.atan2(S(lat)*S(H),C(H));
+function draw(){
+  const c=cities[st.city],lat=c[1];
+  if(st.live)Object.assign(st,nowIn(c));
+  const s=sun(st.date,st.min,c),d=day(st.date,c),ok=s.alt>1,isUp=s.alt>-.833;
+  document.documentElement.className=!isUp?'night':s.alt<10?'low':'';
+  let g='<defs><clipPath id="cp"><circle r="170"/></clipPath></defs><circle r="176" cy="5" fill="#0003"/><circle r="172" fill="var(--stone)" stroke="var(--cut)" stroke-opacity=".35" stroke-width="2"/>';
+  if(ok){const k=G*Math.tan(lat*R)/s.up;g+=`<path clip-path="url(#cp)" d="M0 ${O}L0 ${O-G}L${-s.ea*k} ${O-G+s.no*k}Z" fill="var(--shade)" fill-opacity=".45"/>`}
+  for(let q=24;q<=72;q++){const a=ray(q*3.75-180,lat),[x,y]=rim(168)(a),[u,v]=rim(q%4?160:q%2?160:138)(a);
+    if(q%4)g+=`<path d="M${u} ${v}L${x} ${y}" stroke="var(--cut)" stroke-opacity=".5" stroke-width="${q%2?.8:1.4}"/>`;
+    else{const h=q/4,[i,j]=rim(128)(a),[l,m]=rim(152)(a);g+=`<path d="M0 ${O}L${i} ${j}" stroke="var(--cut)" stroke-opacity=".55"/><text x="${l}" y="${m}">${h>12?h-12:h}</text>`}}
+  if(ok){const[x,y]=rim(168)(ray(s.H,lat));g+=`<path d="M0 ${O}L${x} ${y}" stroke="var(--mark)" stroke-width="2.5"/>`}
+  g+=`<path d="M-4 ${O}L4 ${O}L3 ${O-G}L-3 ${O-G}Z" fill="#b87a2c" stroke="#6b4210"/><circle cy="${O}" r="5" fill="#6b4210"/><text class="n" y="-192">N</text>`;
+  if(isUp)g+=`<g transform="rotate(${s.az})"><circle cy="-188" r="15" fill="var(--sun)" stroke="#fff" stroke-width="2"/></g>`;
+  $('dial').innerHTML=g;
+  $('solar').textContent=ok?hm(s.solar):'Sin sombra';
+  $('msg').textContent=ok?`El sol está a ${Math.round(s.alt)}° sobre el horizonte.`:isUp?'El sol está justo en el horizonte y la sombra no alcanza a leerse.':st.min<d.rise?`Es de noche. El sol sale a las ${hm(d.rise)}.`:'Ya es de noche. Mueve la hora para ver la sombra del día.';
+  $('clock').textContent=hm(st.min);$('min').value=st.min;$('min').setAttribute('aria-valuetext',hm(st.min));$('date').value=st.date;$('city').value=st.city;
+  $('now').setAttribute('aria-pressed',st.live);$('play').textContent=playing?'Pausar':'Ver el día';
+  $('rise').textContent=hm(d.rise);$('set').textContent=hm(d.set);$('noon').textContent=hm(d.noon);
+  const lo=c[3]*60-4*c[2];$('c1').textContent=sg(lo);$('c2').textContent=sg(-d.eot);$('c3').textContent=sg(lo-d.eot);
+  $('tri').textContent=`Triángulo recto de 15 cm de base y ${(15*Math.tan(lat*R)).toFixed(1)} cm de altura, con la punta de ${lat.toFixed(1)}° en el centro. Ángulos desde la línea de las 12:`;
+  $('ang').innerHTML=[1,2,3,4,5,6].map(h=>`<div><dt>${12-h} de la mañana y ${h} de la tarde</dt><dd>${(ray(h*15,lat)/R).toFixed(1)}°</dd></div>`).join('');
+}
+const stop=()=>{clearInterval(playing);playing=0};
+$('city').innerHTML=cities.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+$('f').onsubmit=e=>e.preventDefault();
+$('min').oninput=e=>{stop();st.live=false;st.min=+e.target.value;draw()};
+$('date').onchange=e=>{if(e.target.value){st.live=false;st.date=e.target.value}draw()};
+$('city').onchange=e=>{st.city=+e.target.value;try{localStorage.setItem('reloj-ciudad',st.city)}catch{}draw()};
+$('now').onclick=()=>{stop();st.live=true;draw()};
+$('play').onclick=()=>{
+  if(playing){stop();return draw()}
+  st.live=false;const d=day(st.date,cities[st.city]);if(st.min<d.rise||st.min>=d.set-5)st.min=d.rise;
+  playing=setInterval(()=>{st.min+=2;if(st.min>=day(st.date,cities[st.city]).set)stop();draw()},40);draw()};
+setInterval(()=>{if(st.live)draw()},5000);
+const start=x=>{try{const k=+localStorage.getItem('reloj-ciudad');if(cities[k])st.city=k}catch{}
+  if(x&&cities[x.city]&&x.date)Object.assign(st,x);draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>

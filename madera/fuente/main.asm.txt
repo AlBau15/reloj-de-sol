@@ -1,0 +1,13 @@
+partdown 3
+assembly "Reloj de sol" {
+  use base = part("base.part")
+  use morning = part("morning.part")
+  use afternoon = part("afternoon.part")
+  use gnomon = part("gnomon.part")
+  use feet = part("foot.part", copies: 4)
+  joint glue_gnomon = fixed(base.deck, gnomon.underside, same_way: true)
+  joint glue_morning = fixed(base.deck, morning.underside, same_way: true)
+  joint glue_afternoon = fixed(base.deck, afternoon.underside, same_way: true)
+  joint stick_feet = fixed(base.feet, feet.top)
+  check no_collisions()
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Pata de goma" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#8b8680"
+  bought
+  designation "Adhesive rubber bumper 12 x 4 mm"
+  sketch side_view on xz { half = polygon([[0, 0], [6 mm, 0], [5 mm, -4 mm], [0, -4 mm]]) }
+  goma = revolve(side_view, axis: y)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

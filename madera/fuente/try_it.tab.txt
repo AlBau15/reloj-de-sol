@@ -1,0 +1,207 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "about": "La sombra se calcula con la luz de un sol en su posición real para Veracruz",
+ "place": {
+  "like": "patio_table",
+  "sky": "overcast"
+ },
+ "design": {},
+ "materials": {},
+ "props": {
+  "mug": {
+   "model": "mug",
+   "at": [
+    "150 mm",
+    "190 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "40 deg"
+   ]
+  },
+  "plant": {
+   "model": "succulent",
+   "at": [
+    "-150 mm",
+    "170 mm",
+    0
+   ]
+  },
+  "pencil": {
+   "model": "pencil",
+   "at": [
+    "165 mm",
+    "-60 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "70 deg"
+   ]
+  },
+  "sun": {
+   "fixed": true,
+   "at": [
+    0,
+    "gnomon.start_y",
+    "gnomon.zmin + gnomon.thick - all.zmin"
+   ],
+   "shapes": [
+    {
+     "ball": "16 mm",
+     "color": "#fff1c4",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "skylight": {
+   "at": [
+    0,
+    0,
+    "1.9 m"
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "box": [
+      "3 m",
+      "3 m",
+      "10 mm"
+     ],
+     "color": "#dcebff",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "lights": {
+  "sun": {
+   "on": "sun",
+   "lm": 90000,
+   "kelvin": 5200
+  },
+  "sky": {
+   "on": "skylight",
+   "toward": [
+    0,
+    0,
+    -1
+   ],
+   "lm": 8000,
+   "kelvin": 8000
+  }
+ },
+ "grips": {
+  "design": {
+   "kind": "edge",
+   "at": [
+    "base.xmax - 12 mm",
+    0,
+    "base.zmin + 9 mm"
+   ],
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-10 deg",
+   "48 deg"
+  ],
+  "at": [
+   0,
+   "0 mm",
+   "24 mm"
+  ],
+  "span": "300 mm"
+ },
+ "scenes": [
+  {
+   "title": "Un día de sol",
+   "duration": "12 s",
+   "expect": [
+    "design stays upright",
+    "travel of design under 2 mm"
+   ],
+   "inputs": [
+    "15 deg <= gnomon.latitude <= 33 deg",
+    "base.xsize <= 220 mm"
+   ],
+   "sliders": [
+    {
+     "name": "Hora solar",
+     "id": "hora",
+     "range": [
+      "7 h",
+      "17 h"
+     ],
+     "value": "10 h",
+     "step": "0.25 h",
+     "shownAs": "time (h)",
+     "on": "base"
+    },
+    {
+     "name": "Mes",
+     "id": "mes",
+     "range": [
+      1,
+      12
+     ],
+     "value": 12,
+     "step": 1
+    }
+   ],
+   "electronics": {
+    "loop": {
+     "touched": "if(rose(not(go)), 0, max(touched, abs(rate(hora)) > 0.001))",
+     "run": "if(go, run + dt, 0 s)",
+     "hora_sol": "if(go * not(touched) * (run < 9 s), 7 h + 10 h * run / 9 s, hora)",
+     "rayTraced": "max(go, touched)"
+    },
+    "outputs": [
+     {
+      "change": "sun",
+      "shift": [
+       "-900 mm * cos((-23.44 deg * cos(360 deg * (mes - 0.65) / 12))) * sin((15 deg * (hora_sol - 12 h) / 1 h))",
+       "900 mm * (cos(gnomon.latitude) * sin((-23.44 deg * cos(360 deg * (mes - 0.65) / 12))) - sin(gnomon.latitude) * cos((-23.44 deg * cos(360 deg * (mes - 0.65) / 12))) * cos((15 deg * (hora_sol - 12 h) / 1 h)))",
+       "900 mm * (sin(gnomon.latitude) * sin((-23.44 deg * cos(360 deg * (mes - 0.65) / 12))) + cos(gnomon.latitude) * cos((-23.44 deg * cos(360 deg * (mes - 0.65) / 12))) * cos((15 deg * (hora_sol - 12 h) / 1 h)))"
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "0.1 s",
+     "set": "go",
+     "to": 1,
+     "button": "Ver pasar el día"
+    },
+    {
+     "t": "11.5 s",
+     "for": "0.1 s",
+     "set": "go",
+     "to": 0,
+     "button": "Apagar el sol"
+    }
+   ]
+  }
+ ]
+}

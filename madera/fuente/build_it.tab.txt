@@ -1,0 +1,430 @@
+{
+ "title": "Build it",
+ "about": "Corta, marca y pega el reloj de madera",
+ "show": "build",
+ "format": "4.160",
+ "inputs": [
+  "140 mm <= gnomon.across <= 180 mm",
+  "17 deg <= gnomon.latitude <= 23 deg",
+  "gnomon.thick = 6 mm",
+  "base.thick = 18 mm",
+  "base.ledge = 10 mm",
+  "base.material = Plywood",
+  "morning.material = Plywood",
+  "afternoon.material = Plywood",
+  "gnomon.material = Plywood"
+ ],
+ "buy": [
+  {
+   "name": "Triplay de pino de 18 mm, pedazo de 30 × 30 cm",
+   "size": [
+    "300 mm",
+    "300 mm",
+    "18 mm"
+   ],
+   "color": "#dcbf8c",
+   "holdable": [
+    0,
+    0
+   ],
+   "kerf": "2 mm",
+   "pieces": [
+    "base.part"
+   ],
+   "note": "De preferencia para exterior y sin alabeo.",
+   "step": {
+    "mark": {
+     "title": "Marca el triplay grueso",
+     "note": "Empieza desde una orilla recta.\nMarca con lápiz y revisa las esquinas con la escuadra.",
+     "do": [
+      "ruler",
+      "square"
+     ]
+    },
+    "title": "Corta el cuadro de la base",
+    "note": "Usa lentes y cubrebocas.\nSujeta el triplay a la mesa y corta por fuera de la línea.",
+    "do": {
+     "tool": "handsaw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Triplay de pino de 6 mm, pedazo de 30 × 30 cm",
+   "size": [
+    "300 mm",
+    "300 mm",
+    "6 mm"
+   ],
+   "color": "#e3c08d",
+   "holdable": [
+    0,
+    0
+   ],
+   "kerf": "2 mm",
+   "pieces": [
+    "morning.part",
+    "afternoon.part",
+    "gnomon.part"
+   ],
+   "note": "Las tres piezas deben salir de la misma hoja para que tengan el mismo grueso.",
+   "step": {
+    "mark": {
+     "title": "Marca el triplay delgado",
+     "note": "Marca las tres piezas y ponles nombre con lápiz.",
+     "do": [
+      "ruler",
+      "square"
+     ]
+    },
+    "title": "Corta las tres piezas delgadas",
+    "note": "Apoya la hoja cerca del corte para que no se astille.\nCorta por fuera de la línea.",
+    "do": {
+     "tool": "backsaw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Pegamento blanco para madera, para exterior",
+   "note": "Un bote chico."
+  },
+  {
+   "name": "Tinte para madera color nogal",
+   "note": "Un bote chico, base agua."
+  },
+  {
+   "name": "Barniz base agua para exterior, con filtro UV",
+   "note": "Un bote chico."
+  },
+  {
+   "name": "Lijas para madera, granos 120 y 220",
+   "note": "Dos hojas de cada una."
+  },
+  {
+   "name": "Plumón permanente café, punta fina",
+   "note": "También sirve un pirograbador, si ya tienes uno."
+  },
+  {
+   "name": "Pintura acrílica color crema",
+   "note": "Solo unas gotas, para la N y el 12."
+  },
+  {
+   "name": "Cinta de enmascarar"
+  }
+ ],
+ "tools": [
+  "Serrucho de costilla o de mano",
+  "Segueta de marquetería (de arco)",
+  "Dos prensas",
+  "Escuadra, regla y transportador",
+  "Bloque para lijar",
+  "Brocha y pincel fino",
+  "Trapo",
+  "Lentes y cubrebocas",
+  "Nivel"
+ ],
+ "before": [
+  {
+   "title": "Imprime la plantilla del triángulo",
+   "note": "Está en Download, con el nombre Gnomon.\nImprime al 100 %, sin ajustar a la página.\nMídela con regla: debe tener {gnomon.across as length} de largo.",
+   "do": "paper_printer"
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "base.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Marca las esquinas de la base",
+     "note": "Mide {base.leg as length} desde cada esquina, sobre los dos lados.\nUne las dos marcas con una línea.",
+     "do": {
+      "tool": "ruler",
+      "on": "tabla.side(edge[1]) + tabla.side(edge[3]) + tabla.side(edge[5]) + tabla.side(edge[7])"
+     }
+    },
+    {
+     "title": "Corta las cuatro esquinas",
+     "note": "Sujeta la base a la mesa con la esquina volada.\nCorta por fuera de la línea.",
+     "do": {
+      "tool": "backsaw",
+      "on": "tabla.side(edge[1]) + tabla.side(edge[3]) + tabla.side(edge[5]) + tabla.side(edge[7])",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Lija y mata los filos",
+     "note": "Primero grano 120, luego 220.\nInclina el bloque para quitar un poco de filo arriba.",
+     "do": {
+      "tool": "sanding_block",
+      "on": "canto + tabla.sides",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Tiñe solo la orilla",
+     "note": "Tiñe los cantos y una franja de unos 12 mm arriba.\nCubre el centro con cinta: el pegamento agarra mejor en madera limpia.\nDeja secar según el bote.",
+     "do": {
+      "tool": "rag",
+      "on": "canto + tabla.sides"
+     }
+    },
+    {
+     "title": "Pinta el 12 en la orilla",
+     "note": "Va al centro de un lado recto. Ese lado será el norte.\nDibújalo primero con lápiz y luego píntalo con pincel fino.",
+     "do": [
+      {
+       "tool": "pencil",
+       "on": "mediodia.floor"
+      },
+      {
+       "tool": "fine_brush",
+       "on": "mediodia",
+       "does": "engrave",
+       "color": "#f3e3bd"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "morning.part",
+    "afternoon.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Marca las esquinas de las mitades",
+     "note": "Mide {morning.leg as length} desde cada esquina de afuera.\nEl lado largo que va junto al gnomon queda entero.",
+     "do": {
+      "tool": "ruler",
+      "on": "tabla.side(edge[1]) + tabla.side(edge[3])"
+     }
+    },
+    {
+     "title": "Corta las esquinas de afuera",
+     "note": "Son dos en cada mitad.\nPon una tabla de desecho debajo.",
+     "do": {
+      "tool": "backsaw",
+      "on": "tabla.side(edge[1]) + tabla.side(edge[3])",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Lija las dos mitades",
+     "note": "Suaviza el filo de arriba en los lados de afuera.\nDeja recto y sin redondear el lado del gnomon.",
+     "do": {
+      "tool": "sanding_block",
+      "on": "canto + tabla.top",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Sella la cara de arriba",
+     "note": "Da una mano delgada de barniz y deja secar.\nAsí el plumón no se corre por la veta.\nNo barnices abajo ni el lado del gnomon.",
+     "do": {
+      "tool": "brush",
+      "on": "tabla.top"
+     }
+    },
+    {
+     "title": "Traza las líneas de las horas",
+     "note": "Marca un punto en el lado del gnomon, a {gnomon.across / 2 + gnomon.start_y as length} de la punta sur.\nDesde ahí mide los ángulos, a partir de ese lado hacia el norte:\n11 y 1: {atan(sin(gnomon.latitude) * tan(15 deg)) as angle:1}; 10 y 2: {atan(sin(gnomon.latitude) * tan(30 deg)) as angle:1}; 9 y 3: {atan(sin(gnomon.latitude) * tan(45 deg)) as angle:1}\n8 y 4: {atan(sin(gnomon.latitude) * tan(60 deg)) as angle:1}; 7 y 5: {atan(sin(gnomon.latitude) * tan(75 deg)) as angle:1}; las 6: 90°\nCada línea empieza a 26 mm del punto.",
+     "do": {
+      "tool": "ruler",
+      "on": "lineas.floor"
+     }
+    },
+    {
+     "title": "Agrega medias horas y números",
+     "note": "Las medias horas son rayitas de 8 mm junto a los números:\n{atan(sin(gnomon.latitude) * tan(7.5 deg)) as angle:1}; {atan(sin(gnomon.latitude) * tan(22.5 deg)) as angle:1}; {atan(sin(gnomon.latitude) * tan(37.5 deg)) as angle:1}\n{atan(sin(gnomon.latitude) * tan(52.5 deg)) as angle:1}; {atan(sin(gnomon.latitude) * tan(67.5 deg)) as angle:1}; {atan(sin(gnomon.latitude) * tan(82.5 deg)) as angle:1}\nMañana, desde el norte: 11, 10, 9, 8, 7 y 6.\nTarde: 1, 2, 3, 4, 5 y 6.",
+     "do": {
+      "tool": "pencil",
+      "on": "numeros.floor"
+     }
+    },
+    {
+     "title": "Marca las líneas y los números",
+     "note": "Prueba antes el plumón y el barniz en un sobrante.\nUsa regla en las líneas. Los números van a pulso.",
+     "do": {
+      "tool": "marker",
+      "on": "lineas + numeros",
+      "does": "engrave"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "gnomon.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Traza el triángulo",
+     "note": "Pega la plantilla con la base en la orilla recta.\nLa pendiente sube {gnomon.latitude as angle:1}. Es el ángulo que hace exacto al reloj.",
+     "do": {
+      "tool": "template",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Corta el triángulo con segueta",
+     "note": "Corta por fuera de la línea, sin forzar.\nLas dos puntas bajas miden solo {gnomon.thick as length} de alto: apóyalas bien.",
+     "do": {
+      "tool": "coping_saw",
+      "on": "silueta.side(edge[2]) + silueta.side(edge[3]) + silueta.side(edge[4]) + silueta.side(edge[5])",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Lija hasta la línea",
+     "note": "Deja la pendiente bien recta: revísala con la regla.\nRedondea la punta de arriba para que no pique.",
+     "do": {
+      "tool": "sanding_block",
+      "on": "silueta.side(edge[3]) + silueta.side(edge[4])",
+      "in": "wood_vise"
+     }
+    },
+    {
+     "title": "Tiñe el triángulo",
+     "note": "No tiñas la orilla de abajo ni los primeros {gnomon.thick as length} de las caras. Ahí va el pegamento.",
+     "do": {
+      "tool": "rag",
+      "on": "outline"
+     }
+    },
+    {
+     "title": "Pinta la N",
+     "note": "Va arriba de la tira, en la punta corta, detrás del triángulo.",
+     "do": {
+      "tool": "fine_brush",
+      "on": "letra_norte",
+      "does": "engrave",
+      "color": "#f3e3bd"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Prueba todo sin pegamento",
+   "note": "Traza una línea al centro de la base, desde el lado del 12.\nAcomoda las piezas: debe verse una orilla de {base.ledge as length} en todo el contorno.\nLija lo que estorbe.",
+   "show": [
+    "base"
+   ],
+   "do": {
+    "tool": "dry_fit",
+    "on": [
+     "base",
+     "morning",
+     "gnomon",
+     "afternoon"
+    ]
+   }
+  },
+  {
+   "title": "Pega la mitad de la mañana",
+   "note": "Con el 12 lejos de ti, va a la izquierda.\nSu lado recto queda a {gnomon.thick / 2 as length} de la línea del centro.\nPréndela y limpia el sobrante con un trapo húmedo.",
+   "moves": [
+    {
+     "add": "morning",
+     "on": "base",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "do": {
+      "tool": "clamp",
+      "on": "morning"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Pega el gnomon",
+   "note": "La parte alta va hacia el 12.\nPonlo contra la mitad ya pegada.\nRevisa con la escuadra que quede a plomo.",
+   "moves": [
+    {
+     "add": "gnomon",
+     "on": "base",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "do": {
+      "tool": "square",
+      "on": "gnomon",
+      "does": "nothing"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Pega la mitad de la tarde",
+   "note": "Empújala contra el gnomon, sin dejar luz entre las dos.\nPon un sobrante bajo cada prensa.\nDeja secar 24 horas.",
+   "moves": [
+    {
+     "add": "afternoon",
+     "on": "base",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "do": {
+      "tool": "clamp",
+      "on": "afternoon"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Barniza todo el reloj",
+   "note": "Da tres manos delgadas, también por abajo.\nLija suave con grano 220 entre manos, sin tocar las marcas.\nTrabaja con ventilación.",
+   "do": {
+    "tool": "brush",
+    "on": "all"
+   }
+  },
+  {
+   "title": "Pega las cuatro patas",
+   "note": "Espera a que seque el barniz.\nVan cerca de las esquinas cortadas, a la misma distancia de la orilla.",
+   "moves": [
+    {
+     "add": "feet",
+     "on": "base",
+     "up": "-z",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Oriéntalo hacia el norte",
+   "note": "Ponlo a nivel, donde dé el sol, con la N y el 12 al norte verdadero.\nLee la hora en la orilla de la sombra que sale de la pendiente.\nSuma entre 8 y 39 minutos, según la fecha, para la hora oficial de Veracruz.\nNunca mires directo al sol. Guárdalo si llueve.",
+   "inputs": [
+    "gnomon.latitude = 19.18 deg"
+   ],
+   "moves": [
+    {
+     "on": "base",
+     "up": "+z"
+    }
+   ],
+   "do": {
+    "tool": "level",
+    "on": "base"
+   }
+  }
+ ]
+}

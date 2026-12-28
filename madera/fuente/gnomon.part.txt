@@ -1,0 +1,30 @@
+partdown 3
+part "Gnomon" {
+  material "Plywood" (density: 600 kg/m3)
+  color "#6b3f22"
+  made by saw
+  or made by laser, material "Plywood" (density: 600 kg/m3)
+  or made by print, material "PETG"
+
+  // why: the slope must equal the latitude, or the dial reads wrong. Veracruz is 19.18 N.
+  param latitude = 19.18 deg in 15..33 deg "Latitud"
+  param thick = 6 mm in 3..9 mm "Grueso del triplay"
+  param across = 160 mm in 140..180 mm "Largo de la tira"
+  param start_y = -40 mm in -60..-20 mm "Inicio de la pendiente"
+  param run = 85 mm in 60..95 mm "Largo de la pendiente"
+  let top_y = start_y + run
+  let peak = thick + run * tan(latitude)
+
+  // One flat piece: a strip that fills the gap in the dial, with the sloping edge above it
+  sketch side_view on yz {
+    outline = polygon([[-across / 2, 0], [across / 2, 0], [across / 2, thick], [top_y + 13 mm, thick], [top_y, peak], [start_y, thick], [-across / 2, thick]], corner: [0, 0, 0, 0, 2.5 mm, 0, 0])
+  }
+  silueta = extrude(side_view, thick, both: true)
+
+  // Marks where north is
+  sketch north_plan on xy(thick) { letter = text("N", height: 5 mm, font: bold, at: [0, across / 2 - 11 mm], align: center) }
+  letra_norte = cut(north_plan, depth: 0.4 mm)
+  color letra_norte.floor + letra_norte.walls "#f3e3bd"
+
+  frame underside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

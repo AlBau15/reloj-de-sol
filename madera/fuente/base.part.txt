@@ -1,0 +1,31 @@
+partdown 3
+part "Base" {
+  use g = part("gnomon.part")
+  material "Plywood" (density: 600 kg/m3)
+  color "#6b3f22"
+  made by saw
+  or made by cnc_router, material "Plywood" (density: 600 kg/m3)
+
+  param ledge = 10 mm in 6..15 mm "Borde visible"
+  param thick = 18 mm in 12..20 mm "Grueso"
+  let across = g.across + 2 * ledge
+  let half = across / 2
+  let leg = across * (1 - sqrt(0.5))
+
+  // The heavy lower board
+  sketch plan on xy {
+    outline = polygon([[-half + leg, -half], [half - leg, -half], [half, leg - half], [half, half - leg], [half - leg, half], [leg - half, half], [-half, half - leg], [-half, leg - half]])
+  }
+  tabla = extrude(plan, thick)
+
+  // Softens the edge you touch, by sandpaper
+  canto = chamfer(edges(tabla.top, tabla.sides), 1.5 mm)
+
+  // Noon is read on the ledge, straight behind the gnomon
+  sketch noon_plan on tabla.top { noon = text("12", height: 5.5 mm, font: bold, at: [0, half - ledge / 2 - 3.2 mm], align: center) }
+  mediodia = cut(noon_plan, depth: 0.4 mm)
+  color mediodia.floor + mediodia.walls "#f3e3bd"
+
+  frame deck = place(tabla.top, at: [0, 0], x: [1, 0, 0])
+  frame feet = place(tabla.bottom, at: [[-55 mm, -55 mm], [55 mm, -55 mm], [-55 mm, 55 mm], [55 mm, 55 mm]])
+}
