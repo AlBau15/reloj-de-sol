@@ -11,7 +11,9 @@ Un reloj de sol en dos versiones: una página interactiva y un diseño para cons
 - **Ver el día:** anima la sombra desde que amanece hasta que atardece.
 - **Ciudad:** Veracruz, Ciudad de México, Guadalajara, Monterrey, Mérida, Oaxaca, Cancún y Hermosillo.
 
-Para usarla, descarga `index.html` y ábrelo en tu navegador. No hay que instalar nada. Las letras se cargan de Google Fonts; sin internet se usan las del sistema.
+**Ábrela aquí:** https://albau15.github.io/reloj-de-sol/
+
+Incluye sus instrucciones de uso. También puedes descargar `index.html` y abrirlo en tu navegador, sin instalar nada. Las letras se cargan de Google Fonts; sin internet se usan las del sistema.
 
 Para agregar una ciudad, añade una línea a la lista `cities` del archivo con su nombre, latitud, longitud y diferencia con UTC. La página no aplica horario de verano.
 

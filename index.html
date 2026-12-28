@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reloj de sol</title>
-<meta name="claude:search" content="Reloj de sol interactivo que calcula la posición del sol y dibuja la sombra sobre la carátula. Muestra la hora solar y la hora oficial en varias ciudades de México, con controles de fecha y hora y medidas para construir uno. Fondo que cambia de cielo diurno a nocturno. También: sundial, simulador de sombra solar.">
+<meta name="claude:search" content="Reloj de sol interactivo que calcula la posición del sol y dibuja la sombra sobre la carátula. Muestra la hora solar y la hora oficial en varias ciudades de México, con controles de fecha y hora, instrucciones de uso y medidas para construir uno. Fondo que cambia de cielo diurno a nocturno. También: sundial, simulador de sombra solar.">
+<meta name="description" content="Reloj de sol interactivo: mira la sombra y la hora solar en varias ciudades de México, y aprende a leerlo y a construir uno.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@600&display=swap">
 <style>
 :root{color-scheme:light;--sky:#8fd0ee;--ink:#0e2a3a;--field:#ffffffb8;--line:#0e2a3a40;--stone:#f3ead6;--cut:#4b3d2a;--shade:#3b3f58;--sun:#ffc21a;--mark:#c22f12}
@@ -17,7 +18,7 @@ h1{font-size:32px}h2{font-size:26px}p{margin:0;max-width:65ch}
 </style></head><body><main>
 <style>
 .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 40px;align-items:center}
-.top h1{grid-column:1/-1}
+.top header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px}a{color:inherit;text-underline-offset:3px}header a{padding:10px 0;font-weight:700}
 #dial{width:100%;max-width:520px;display:block;margin:auto}
 #dial text{font:700 17px "Alegreya Sans",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--cut)}
 #dial .n{fill:var(--ink)}
@@ -30,7 +31,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--mark)}
 button{font-weight:700;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--sky)}
 @media(max-width:600px){.top{grid-template-columns:minmax(0,1fr);gap:12px}}
 </style>
-<section class="top"><h1>Reloj de sol</h1>
+<section class="top"><header><h1>Reloj de sol</h1><a href="#como-usarlo">Cómo usarlo</a></header>
 <svg id="dial" viewBox="-206 -206 412 412" role="img" aria-label="Carátula del reloj de sol vista desde arriba, con el norte hacia arriba"></svg>
 <div><p>El reloj de sol marca</p><p class="read" id="solar">–</p><p id="msg" aria-live="off"></p>
 <form id="f">
@@ -49,11 +50,34 @@ dl{margin:10px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;pa
 dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 <section class="facts"><div>Amanece<b id="rise"></b></div><div>Mediodía solar<b id="noon"></b></div><div>Atardece<b id="set"></b></div></section>
+<style>
+.use{margin-bottom:36px;scroll-margin-top:16px}
+ol{margin:10px 0 0;padding-left:1.3em;max-width:65ch}li{padding:4px 0}li::marker{font-weight:700}
+.key div{justify-content:flex-start;align-items:start}.key dt{flex:none;width:30px;height:26px;display:grid;place-items:center}.key dd{font-weight:400;white-space:normal}
+.key i{display:block;width:22px;height:14px;border-radius:2px}
+</style>
+<section class="two use" id="como-usarlo">
+<div><h2>Cómo usarlo</h2><ol>
+<li><b>Elige tu ciudad.</b> Si no aparece, usa la más cercana que tenga tu misma hora; la lectura puede variar unos minutos.</li>
+<li><b>Toca «Ahora»</b> para ver el reloj en este momento. Se actualiza solo.</li>
+<li><b>Mueve la barra o cambia la fecha</b> para ver la sombra a otra hora o en otra época del año.</li>
+<li><b>Toca «Ver el día»</b> para ver la sombra avanzar desde que amanece hasta que atardece.</li>
+<li><b>Lee la hora</b> donde la línea roja llega a los números. Por la tarde, las 16:00 están en el 4.</li></ol></div>
+<div><h2>Qué ves en la carátula</h2><dl class="key">
+<div><dt><i style="background:var(--sun);width:18px;height:18px;border-radius:50%"></i></dt><dd><b>Sol.</b> Indica de qué lado llega la luz. De noche desaparece y no hay sombra.</dd></div>
+<div><dt><i style="background:#b87a2c;width:6px;height:22px"></i></dt><dd><b>Triángulo.</b> Lo ves desde arriba. Su lado inclinado hace la sombra y sube hacia el norte.</dd></div>
+<div><dt><i style="background:#8d8a88"></i></dt><dd><b>Sombra.</b> Es larga cuando el sol está bajo y corta cuando está alto.</dd></div>
+<div><dt><i style="background:var(--mark);height:4px"></i></dt><dd><b>Línea roja.</b> Alarga el borde de la sombra hasta la hora. Un reloj real no la tiene.</dd></div>
+<div><dt><i style="border-inline:2px solid currentColor;width:9px;border-radius:0"></i></dt><dd><b>Rayitas.</b> Marcan los cuartos de hora; las más largas son las medias.</dd></div></dl></div>
+</section>
 <section class="two">
 <div><h2>De la sombra a tu reloj</h2><p>El sol no sigue la hora oficial. Para esta ciudad y esta fecha, a lo que marca la sombra hay que aplicarle:</p>
-<dl><div><dt>Por la longitud de la ciudad</dt><dd id="c1"></dd></div><div><dt>Por la órbita de la Tierra</dt><dd id="c2"></dd></div><div><dt>Ajuste total</dt><dd id="c3"></dd></div></dl></div>
-<div><h2>Medidas para construirlo</h2><p id="tri"></p><dl id="ang"></dl></div>
+<dl><div><dt>Por la longitud de la ciudad</dt><dd id="c1"></dd></div><div><dt>Por la órbita de la Tierra</dt><dd id="c2"></dd></div><div><dt>Ajuste total</dt><dd id="c3"></dd></div></dl><p id="ej"></p></div>
+<div><h2>Medidas para construirlo</h2><p id="tri"></p><dl id="ang"></dl><p>Mide cada ángulo desde la cara del triángulo que da a ese lado, para compensar su grueso.</p></div>
+<div><h2>Pon el tuyo mirando al norte</h2><p id="norte"></p><p>También puedes usar la brújula del celular con la opción de norte verdadero. Coloca el reloj a nivel, con las 12 hacia el norte. Nunca mires directamente al sol.</p></div>
+<div><h2>Hazlo en madera</h2><p>Hay un diseño de 18 cm para la ciudad de Veracruz, con plantillas en tamaño real. Imprímelas al 100 % y comprueba con regla la barra de 50 mm.</p><p><a href="https://albau15.github.io/reloj-de-sol/madera/plantillas.pdf">Abrir las plantillas (PDF)</a></p><p><a href="https://github.com/AlBau15/reloj-de-sol">Ver el proyecto en GitHub</a></p></div>
 </section>
+<p style="margin-top:36px">Por @A3B6M9</p>
 </main>
 <script>
 {
@@ -93,7 +117,7 @@ function draw(){
   document.documentElement.className=!isUp?'night':s.alt<10?'low':'';
   let g='<defs><clipPath id="cp"><circle r="170"/></clipPath></defs><circle r="176" cy="5" fill="#0003"/><circle r="172" fill="var(--stone)" stroke="var(--cut)" stroke-opacity=".35" stroke-width="2"/>';
   if(ok){const k=G*Math.tan(lat*R)/s.up;g+=`<path clip-path="url(#cp)" d="M0 ${O}L0 ${O-G}L${-s.ea*k} ${O-G+s.no*k}Z" fill="var(--shade)" fill-opacity=".45"/>`}
-  for(let q=24;q<=72;q++){const a=ray(q*3.75-180,lat),[x,y]=rim(168)(a),[u,v]=rim(q%4?160:q%2?160:138)(a);
+  for(let q=24;q<=72;q++){const a=ray(q*3.75-180,lat),[x,y]=rim(168)(a),[u,v]=rim(q%2?162:155)(a);
     if(q%4)g+=`<path d="M${u} ${v}L${x} ${y}" stroke="var(--cut)" stroke-opacity=".5" stroke-width="${q%2?.8:1.4}"/>`;
     else{const h=q/4,[i,j]=rim(128)(a),[l,m]=rim(152)(a);g+=`<path d="M0 ${O}L${i} ${j}" stroke="var(--cut)" stroke-opacity=".55"/><text x="${l}" y="${m}">${h>12?h-12:h}</text>`}}
   if(ok){const[x,y]=rim(168)(ray(s.H,lat));g+=`<path d="M0 ${O}L${x} ${y}" stroke="var(--mark)" stroke-width="2.5"/>`}
@@ -106,6 +130,9 @@ function draw(){
   $('now').setAttribute('aria-pressed',st.live);$('play').textContent=playing?'Pausar':'Ver el día';
   $('rise').textContent=hm(d.rise);$('set').textContent=hm(d.set);$('noon').textContent=hm(d.noon);
   const lo=c[3]*60-4*c[2];$('c1').textContent=sg(lo);$('c2').textContent=sg(-d.eot);$('c3').textContent=sg(lo-d.eot);
+  $('ej').textContent=`Ejemplo: si la sombra marca las 10:00, la hora oficial es ${hm(600+lo-d.eot)}.`;
+  const z=sun(st.date,d.noon,c);
+  $('norte').textContent=`Clava un palo bien vertical. El ${st.date.split('-').reverse().join('/')} a las ${hm(d.noon)}, hora oficial, `+(z.alt>86?'el sol pasa casi encima y el palo casi no hace sombra. Ese día es mejor usar la brújula.':`su sombra apunta al ${z.no<0?'norte':'sur'} verdadero.`);
   $('tri').textContent=`Triángulo recto de 15 cm de base y ${(15*Math.tan(lat*R)).toFixed(1)} cm de altura, con la punta de ${lat.toFixed(1)}° en el centro. Ángulos desde la línea de las 12:`;
   $('ang').innerHTML=[1,2,3,4,5,6].map(h=>`<div><dt>${12-h} de la mañana y ${h} de la tarde</dt><dd>${(ray(h*15,lat)/R).toFixed(1)}°</dd></div>`).join('');
 }
