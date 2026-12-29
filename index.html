@@ -3,6 +3,8 @@
 <title>Reloj de sol</title>
 <meta name="claude:search" content="Reloj de sol interactivo que calcula la posición del sol y dibuja la sombra sobre la carátula. Muestra la hora solar y la hora oficial en varias ciudades de México, con controles de fecha y hora, instrucciones de uso, tres estilos (clásico, digital y madera), un modo brújula con nivel de burbuja para usar el celular como reloj de sol físico y medidas para construir uno. Fondo que cambia de cielo diurno a nocturno. También: sundial, simulador de sombra solar.">
 <meta name="description" content="Reloj de sol interactivo: mira la sombra y la hora solar en varias ciudades de México, y aprende a leerlo y a construir uno.">
+<!--app--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon-48.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reloj de sol"><meta name="theme-color" content="#8fd0ee"><!--/app-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@600&display=swap">
 <style>
 :root{color-scheme:light;--sky:#8fd0ee;--ink:#0e2a3a;--field:#ffffffb8;--line:#0e2a3a40;--stone:#f3ead6;--cut:#4b3d2a;--shade:#3b3f58;--sun:#ffc21a;--mark:#c22f12;--gn:#b87a2c;--gn2:#6b4210;--so:.45}
@@ -72,6 +74,10 @@ ol{margin:10px 0 0;padding-left:1.3em;max-width:65ch}li{padding:4px 0}li::marker
 <li><b>Gíralo hasta que la aguja llegue arriba.</b> La sombra se mueve mientras lo giras o inclinas, como en uno de madera.</li>
 <li><b>Lee la hora</b> cuando diga «Alineado». Si prefieres no girarlo, activa «Que la carátula gire sola».</li></ol>
 <p>Si no hay brújula, puedes alinearlo con la sombra de un lápiz: ahí mismo te dice cómo. Si la aguja se va de lado, mueve el celular en forma de ocho.</p></div>
+<div><h2>Úsalo como app</h2><ol>
+<li><b>En iPhone,</b> abre la <a href="https://albau15.github.io/reloj-de-sol/">página pública</a> en Safari, toca Compartir y elige «Agregar a inicio».</li>
+<li><b>En Android,</b> ábrela en Chrome y elige «Agregar a la pantalla principal» en el menú ⋮.</li>
+<li><b>Abre la app una vez con internet.</b> Después funciona sin conexión.</li></ol></div>
 <div><h2>Qué ves en la carátula</h2><dl class="key">
 <div><dt><i style="background:var(--sun);width:18px;height:18px;border-radius:50%"></i></dt><dd><b>Sol.</b> Indica de qué lado llega la luz. De noche desaparece y no hay sombra.</dd></div>
 <div><dt><i style="background:var(--gn);width:6px;height:22px"></i></dt><dd><b>Triángulo.</b> Lo ves desde arriba. Su lado inclinado hace la sombra y sube hacia el norte.</dd></div>
@@ -165,6 +171,7 @@ function draw(){
   const s=sun(st.date,st.min,c),d=day(st.date,c),ok=s.alt>1,isUp=s.alt>-.833;
   document.documentElement.className=!isUp?'night':s.alt<10?'low':'';
   document.documentElement.dataset.est=st.est;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===st.est));
+  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=getComputedStyle(document.documentElement).getPropertyValue('--sky').trim();
   $('dial').innerHTML=face({x:s.ea,y:s.no,z:s.up},lat,'cp',0,N).svg;
   $('solar').textContent=ok?hm(s.solar):'Sin sombra';
   $('msg').textContent=ok?`El sol está a ${Math.round(s.alt)}° sobre el horizonte.`:isUp?'El sol está justo en el horizonte y la sombra no alcanza a leerse.':st.min<d.rise?`Es de noche. El sol sale a las ${hm(d.rise)}.`:'Ya es de noche. Mueve la hora para ver la sombra del día.';
@@ -252,6 +259,7 @@ $('fn').onclick=()=>{if(st.live){st.live=false;st.min=600}else st.live=true;draw
 setInterval(()=>{if(modo!=='brujula')fisico()},5000);
 const start=x=>{try{const k=+localStorage.getItem('reloj-ciudad');if(cities[k])st.city=k;const e=localStorage.getItem('reloj-estilo');if(estilos.includes(e))st.est=e}catch{}
   if(x&&cities[x.city]&&x.date)Object.assign(st,x);if(!estilos.includes(st.est))st.est='clasico';draw()};
+if('serviceWorker'in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }

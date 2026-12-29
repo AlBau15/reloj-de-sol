@@ -20,6 +20,10 @@ Incluye sus instrucciones de uso. También puedes descargar `index.html` y abrir
 
 Para agregar una ciudad, añade una línea a la lista `cities` del archivo con su nombre, latitud, longitud y diferencia con UTC. La página no aplica horario de verano.
 
+### Usarlo como app
+
+En iPhone, abre la página en Safari, toca **Compartir** y elige **Agregar a inicio**. En Android, ábrela en Chrome y usa **Agregar a la pantalla principal**. Ábrela una vez con internet y después funcionará sin conexión.
+
 ## El reloj de madera
 
 La carpeta `madera/` tiene un reloj de mesa de 18 cm, calculado para la ciudad de Veracruz (latitud 19.18° N).
