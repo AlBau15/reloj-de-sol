@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" data-est="astro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es" data-est="digital"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reloj de sol</title>
-<meta name="claude:search" content="Reloj de sol interactivo que calcula la posición del sol y dibuja la sombra sobre la carátula. Muestra la hora solar y la hora oficial en varias ciudades de México, con controles de fecha y hora, instrucciones de uso, cuatro estilos (astro, clásico, digital y madera), un modo brújula con nivel de burbuja para usar el celular como reloj de sol físico y medidas para construir uno. Fondo que cambia de cielo diurno a nocturno. También: sundial, simulador de sombra solar.">
+<meta name="claude:search" content="Reloj de sol interactivo que calcula la posición del sol y dibuja la sombra sobre la carátula. Muestra la hora solar y la hora oficial en varias ciudades de México, con controles de fecha y hora, instrucciones de uso, cuatro estilos (digital, astro, clásico y madera), un modo brújula con nivel de burbuja para usar el celular como reloj de sol físico y medidas para construir uno. Fondo que cambia de cielo diurno a nocturno. También: sundial, simulador de sombra solar.">
 <meta name="description" content="Reloj de sol interactivo: mira la sombra y la hora solar en varias ciudades de México, y aprende a leerlo y a construir uno.">
 <!--app--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="icon" type="image/png" href="favicon-48.png?v=2">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reloj de sol"><meta name="theme-color" content="#142a52"><!--/app-->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reloj de sol"><meta name="theme-color" content="#0d1429"><!--/app-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@600&display=swap">
 <style>
 :root{color-scheme:light;--sky:#8fd0ee;--ink:#0e2a3a;--field:#ffffffb8;--line:#0e2a3a40;--stone:#f3ead6;--cut:#4b3d2a;--shade:#3b3f58;--sun:#ffc21a;--mark:#c22f12;--gn:#b87a2c;--gn2:#6b4210;--so:.45}
@@ -36,7 +36,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--ac,var(-
 button{font-weight:700;cursor:pointer}button[aria-pressed=true]{background:var(--hd,var(--ink));color:var(--sky)}#fis{background:var(--main,var(--field))}#dial,#fd{overflow:visible}
 @media(max-width:600px){.top{grid-template-columns:minmax(0,1fr);gap:12px}}
 </style>
-<section class="top"><header><h1>Reloj de sol</h1><a href="#como-usarlo">Cómo usarlo</a><div class="seg" role="group" aria-label="Estilo del reloj"><button type="button" data-e="astro">Astro</button><button type="button" data-e="clasico">Clásico</button><button type="button" data-e="digital">Digital</button><button type="button" data-e="madera">Madera</button></div></header>
+<section class="top"><header><h1>Reloj de sol</h1><a href="#como-usarlo">Cómo usarlo</a><div class="seg" role="group" aria-label="Estilo del reloj"><button type="button" data-e="digital">Digital</button><button type="button" data-e="astro">Astro</button><button type="button" data-e="clasico">Clásico</button><button type="button" data-e="madera">Madera</button></div></header>
 <svg id="dial" viewBox="-206 -206 412 412" role="img" aria-label="Carátula del reloj de sol vista desde arriba, con el norte hacia arriba"></svg>
 <div><p>El reloj de sol marca</p><p class="read" id="solar">–</p><p id="msg" aria-live="off"></p>
 <form id="f">
@@ -67,7 +67,7 @@ ol{margin:10px 0 0;padding-left:1.3em;max-width:65ch}li{padding:4px 0}li::marker
 <li><b>Toca «Ahora»</b> para ver el reloj en este momento. Se actualiza solo.</li>
 <li><b>Mueve la barra o cambia la fecha</b> para ver la sombra a otra hora o en otra época del año.</li>
 <li><b>Toca «Ver el día»</b> para ver la sombra avanzar desde que amanece hasta que atardece.</li>
-<li><b>Cambia el estilo</b> arriba: Astro, Clásico, Digital o Madera.</li>
+<li><b>Cambia el estilo</b> arriba: Digital, Astro, Clásico o Madera.</li>
 <li><b>Lee la hora</b> donde la línea de lectura llega a los números. Por la tarde, las 16:00 están en el 4.</li></ol></div>
 <div><h2>Úsalo como reloj físico</h2><ol>
 <li><b>Toca «Usar como reloj físico»</b> y permite el sensor de movimiento si te lo pide.</li>
@@ -118,7 +118,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 const $=i=>document.getElementById(i),R=Math.PI/180,S=x=>Math.sin(x*R),C=x=>Math.cos(x*R);
 // nombre, latitud, longitud, diferencia con UTC (sin horario de verano), declinación magnética en 2027 (este +, modelo WMM2025)
 const cities=[['Veracruz',19.18,-96.14,-6,2.5],['Ciudad de México',19.43,-99.13,-6,3.9],['Guadalajara',20.67,-103.35,-6,5.5],['Monterrey',25.67,-100.31,-6,4.3],['Mérida',20.97,-89.62,-6,-1.2],['Oaxaca',17.06,-96.72,-6,2.9],['Cancún',21.16,-86.85,-5,-2.8],['Hermosillo',29.07,-110.96,-7,8.7]];
-const st={city:0,date:'',min:0,live:true,tema:'astro'},estilos=['astro','clasico','digital','madera'];
+const st={city:0,date:'',min:0,live:true,tema:'digital'},estilos=['digital','astro','clasico','madera'];
 let playing=0,days={};
 const p2=n=>String(n).padStart(2,'0');
 const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return Math.floor(m/60)+':'+p2(m%60)};
@@ -261,7 +261,7 @@ $('fa').onchange=fisico;
 $('fn').onclick=()=>{if(st.live){st.live=false;st.min=600}else st.live=true;draw();fisico()};
 setInterval(()=>{if(modo!=='brujula')fisico()},5000);
 const start=x=>{try{const k=+localStorage.getItem('reloj-ciudad');if(cities[k])st.city=k;const e=localStorage.getItem('reloj-tema');if(estilos.includes(e))st.tema=e}catch{}
-  if(x&&cities[x.city]&&x.date)Object.assign(st,x);if(!estilos.includes(st.tema))st.tema='astro';draw()};
+  if(x&&cities[x.city]&&x.date){const{tema,...y}=x;Object.assign(st,y)}draw()};
 if('serviceWorker'in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st}));
 hot?.ready?hot.ready(start):start(hot?.data);
