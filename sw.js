@@ -1,6 +1,6 @@
 // Guarda la app en el celular para que abra sin internet.
 // Muestra primero la copia guardada y baja la versión nueva para la siguiente vez.
-const CAJA = 'reloj-de-sol-2';
+const CAJA = 'reloj-de-sol-3';
 const BASE = ['./', 'manifest.webmanifest', 'apple-touch-icon.png?v=2', 'icono-192.png?v=2', 'icono-512.png?v=2', 'favicon-48.png?v=2'];
 
 self.addEventListener('install', e => {

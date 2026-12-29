@@ -1,41 +1,42 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es" data-est="astro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reloj de sol</title>
-<meta name="claude:search" content="Reloj de sol interactivo que calcula la posición del sol y dibuja la sombra sobre la carátula. Muestra la hora solar y la hora oficial en varias ciudades de México, con controles de fecha y hora, instrucciones de uso, tres estilos (clásico, digital y madera), un modo brújula con nivel de burbuja para usar el celular como reloj de sol físico y medidas para construir uno. Fondo que cambia de cielo diurno a nocturno. También: sundial, simulador de sombra solar.">
+<meta name="claude:search" content="Reloj de sol interactivo que calcula la posición del sol y dibuja la sombra sobre la carátula. Muestra la hora solar y la hora oficial en varias ciudades de México, con controles de fecha y hora, instrucciones de uso, cuatro estilos (astro, clásico, digital y madera), un modo brújula con nivel de burbuja para usar el celular como reloj de sol físico y medidas para construir uno. Fondo que cambia de cielo diurno a nocturno. También: sundial, simulador de sombra solar.">
 <meta name="description" content="Reloj de sol interactivo: mira la sombra y la hora solar en varias ciudades de México, y aprende a leerlo y a construir uno.">
 <!--app--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="icon" type="image/png" href="favicon-48.png?v=2">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reloj de sol"><meta name="theme-color" content="#8fd0ee"><!--/app-->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reloj de sol"><meta name="theme-color" content="#142a52"><!--/app-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@600&display=swap">
 <style>
 :root{color-scheme:light;--sky:#8fd0ee;--ink:#0e2a3a;--field:#ffffffb8;--line:#0e2a3a40;--stone:#f3ead6;--cut:#4b3d2a;--shade:#3b3f58;--sun:#ffc21a;--mark:#c22f12;--gn:#b87a2c;--gn2:#6b4210;--so:.45}
 :root.low{--sky:#f6b48a;--ink:#3a1720;--line:#3a172040;--stone:#fbe3c4}
 :root.night{color-scheme:dark;--sky:#1a1f4a;--ink:#eef0ff;--field:#ffffff1c;--line:#ffffff40;--stone:#5d6393;--cut:#eef0ff;--mark:#ffb59f}
+:root[data-est=astro]{color-scheme:dark;--sky:#142a52;--ink:#fbeed0;--field:#ffffff14;--line:#e9c07780;--stone:#1f3e74;--cut:#ffe3a6;--shade:#0a1530;--sun:#f3cd84;--mark:#fff6df;--gn:#f0c67c;--gn2:#8a5a22;--so:.72;--hd:#f0ca80;--ac:#d9623f;--main:#b5432a}
 :root[data-est=digital]{color-scheme:dark;--sky:#0d1429;--ink:#eef2fb;--field:#ffffff17;--line:#ffffff38;--stone:#22325a;--cut:#e6ecfa;--shade:#030611;--mark:#ff6259;--gn:#dfe6f5;--gn2:#8d9cbd;--so:.7}
 :root[data-est=madera]{color-scheme:dark;--sky:#2c1d13;--ink:#f8eddc;--field:#ffffff17;--line:#ffffff38;--stone:#dcbd8c;--cut:#38220f;--shade:#24130a;--mark:#cf3d1c;--gn:#59361d;--gn2:#2a170a;--so:.5}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--sky);color:var(--ink);font:500 17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
 main{max-width:1080px;margin:auto;padding:24px max(16px,4vw) 48px}
-h1,h2{font-family:Alegreya,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1,h2{font-family:Alegreya,Georgia,serif;font-weight:600;line-height:1.05;margin:0;color:var(--hd,inherit)}
 h1{font-size:32px}h2{font-size:26px}p{margin:0;max-width:65ch}
 :focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <style>
 .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 40px;align-items:center}
-.top header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px}a{color:inherit;text-underline-offset:3px}header a{padding:10px 0;font-weight:700}.seg{width:100%;max-width:420px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px}.seg button{border:0;background:none;padding:0 6px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--sky)}
+.top header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px}a{color:inherit;text-underline-offset:3px}header a{padding:10px 0;font-weight:700}.seg{width:100%;max-width:460px;display:grid;grid-template-columns:repeat(4,auto);gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px}.seg button{border:0;background:none;padding:0 6px}.seg button[aria-pressed=true]{background:var(--hd,var(--ink));color:var(--sky)}
 #dial{width:100%;max-width:520px;display:block;margin:auto}
 #dial text{font:700 17px "Alegreya Sans",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--cut)}
 #dial .n{fill:var(--ink)}
-.read{font:600 clamp(44px,8vw,68px)/1 Alegreya,Georgia,serif;font-variant-numeric:tabular-nums;margin:2px 0 6px}
+.read{color:var(--hd,inherit);font:600 clamp(44px,8vw,68px)/1 Alegreya,Georgia,serif;font-variant-numeric:tabular-nums;margin:2px 0 6px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 label{display:grid;gap:4px;font-size:15px}.w{grid-column:1/-1}
 input,select,button{font:inherit;font-size:16px;color:var(--ink);min-height:44px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 12px}
 option{color:#111;background:#fff}
-input[type=range]{padding:0;border:0;background:none;accent-color:var(--mark)}
-button{font-weight:700;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--sky)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--ac,var(--mark))}
+button{font-weight:700;cursor:pointer}button[aria-pressed=true]{background:var(--hd,var(--ink));color:var(--sky)}#fis{background:var(--main,var(--field))}#dial,#fd{overflow:visible}
 @media(max-width:600px){.top{grid-template-columns:minmax(0,1fr);gap:12px}}
 </style>
-<section class="top"><header><h1>Reloj de sol</h1><a href="#como-usarlo">Cómo usarlo</a><div class="seg" role="group" aria-label="Estilo del reloj"><button type="button" data-e="clasico">Clásico</button><button type="button" data-e="digital">Digital</button><button type="button" data-e="madera">Madera</button></div></header>
+<section class="top"><header><h1>Reloj de sol</h1><a href="#como-usarlo">Cómo usarlo</a><div class="seg" role="group" aria-label="Estilo del reloj"><button type="button" data-e="astro">Astro</button><button type="button" data-e="clasico">Clásico</button><button type="button" data-e="digital">Digital</button><button type="button" data-e="madera">Madera</button></div></header>
 <svg id="dial" viewBox="-206 -206 412 412" role="img" aria-label="Carátula del reloj de sol vista desde arriba, con el norte hacia arriba"></svg>
 <div><p>El reloj de sol marca</p><p class="read" id="solar">–</p><p id="msg" aria-live="off"></p>
 <form id="f">
@@ -66,8 +67,8 @@ ol{margin:10px 0 0;padding-left:1.3em;max-width:65ch}li{padding:4px 0}li::marker
 <li><b>Toca «Ahora»</b> para ver el reloj en este momento. Se actualiza solo.</li>
 <li><b>Mueve la barra o cambia la fecha</b> para ver la sombra a otra hora o en otra época del año.</li>
 <li><b>Toca «Ver el día»</b> para ver la sombra avanzar desde que amanece hasta que atardece.</li>
-<li><b>Cambia el estilo</b> arriba: Clásico, Digital o Madera.</li>
-<li><b>Lee la hora</b> donde la línea roja llega a los números. Por la tarde, las 16:00 están en el 4.</li></ol></div>
+<li><b>Cambia el estilo</b> arriba: Astro, Clásico, Digital o Madera.</li>
+<li><b>Lee la hora</b> donde la línea de lectura llega a los números. Por la tarde, las 16:00 están en el 4.</li></ol></div>
 <div><h2>Úsalo como reloj físico</h2><ol>
 <li><b>Toca «Usar como reloj físico»</b> y permite el sensor de movimiento si te lo pide.</li>
 <li><b>Acuesta el celular</b> en una mesa, en posición vertical y lejos de metales, imanes y bocinas. Centra la burbuja del nivel.</li>
@@ -82,7 +83,7 @@ ol{margin:10px 0 0;padding-left:1.3em;max-width:65ch}li{padding:4px 0}li::marker
 <div><dt><i style="background:var(--sun);width:18px;height:18px;border-radius:50%"></i></dt><dd><b>Sol.</b> Indica de qué lado llega la luz. De noche desaparece y no hay sombra.</dd></div>
 <div><dt><i style="background:var(--gn);width:6px;height:22px"></i></dt><dd><b>Triángulo.</b> Lo ves desde arriba. Su lado inclinado hace la sombra y sube hacia el norte.</dd></div>
 <div><dt><i style="background:#8d8a88"></i></dt><dd><b>Sombra.</b> Es larga cuando el sol está bajo y corta cuando está alto.</dd></div>
-<div><dt><i style="background:var(--mark);height:4px"></i></dt><dd><b>Línea roja.</b> Alarga el borde de la sombra hasta la hora. Un reloj real no la tiene.</dd></div>
+<div><dt><i style="background:var(--mark);height:4px"></i></dt><dd><b>Línea de lectura.</b> Alarga el borde de la sombra hasta la hora. Un reloj real no la tiene.</dd></div>
 <div><dt><i style="border-inline:2px solid currentColor;width:9px;border-radius:0"></i></dt><dd><b>Rayitas.</b> Marcan los cuartos de hora; las más largas son las medias.</dd></div></dl></div>
 </section>
 <section class="two">
@@ -98,7 +99,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 .fw header{display:flex;justify-content:space-between;align-items:center;gap:16px}.fw header button{width:auto;padding:0 18px}
 #fd{display:block;width:min(100%,54vh);margin:auto}#fd text{font:700 17px "Alegreya Sans",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--cut)}#fd .n{fill:var(--ink)}
 .fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px}.fr b{display:block;font:600 34px/1.1 Alegreya,Georgia,serif;font-variant-numeric:tabular-nums}
-#nv{display:flex;align-items:center;gap:8px;font-weight:700}#nv[hidden]{display:none}#ng{min-width:5.2em}#fs{min-height:3em}.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}.chk input{width:22px;min-height:22px;accent-color:var(--mark)}
+#nv{display:flex;align-items:center;gap:8px;font-weight:700}#nv[hidden]{display:none}#ng{min-width:5.2em}#fs{min-height:3em}.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}.chk input{width:22px;min-height:22px;accent-color:var(--ac,var(--mark))}
 </style>
 <dialog id="fx" aria-labelledby="ft"><div class="fw">
 <header><h2 id="ft">Reloj físico</h2><button type="button" id="fc">Cerrar</button></header>
@@ -117,7 +118,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 const $=i=>document.getElementById(i),R=Math.PI/180,S=x=>Math.sin(x*R),C=x=>Math.cos(x*R);
 // nombre, latitud, longitud, diferencia con UTC (sin horario de verano), declinación magnética en 2027 (este +, modelo WMM2025)
 const cities=[['Veracruz',19.18,-96.14,-6,2.5],['Ciudad de México',19.43,-99.13,-6,3.9],['Guadalajara',20.67,-103.35,-6,5.5],['Monterrey',25.67,-100.31,-6,4.3],['Mérida',20.97,-89.62,-6,-1.2],['Oaxaca',17.06,-96.72,-6,2.9],['Cancún',21.16,-86.85,-5,-2.8],['Hermosillo',29.07,-110.96,-7,8.7]];
-const st={city:0,date:'',min:0,live:true,est:'clasico'},estilos=['clasico','digital','madera'];
+const st={city:0,date:'',min:0,live:true,tema:'astro'},estilos=['astro','clasico','digital','madera'];
 let playing=0,days={};
 const p2=n=>String(n).padStart(2,'0');
 const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return Math.floor(m/60)+':'+p2(m%60)};
@@ -143,12 +144,14 @@ function day(date,c){
 function nowIn(c){const d=new Date(Date.now()+c[3]*36e5);return{date:d.toISOString().slice(0,10),min:d.getUTCHours()*60+d.getUTCMinutes()}}
 const O=110,G=130,rim=r=>a=>{const b=O*Math.cos(a),k=b+Math.sqrt(b*b-O*O+r*r);return[k*Math.sin(a),O-k*Math.cos(a)]};
 const ray=(H,lat)=>Math.atan2(S(lat)*S(H),C(H));
-// Adornos de cada estilo: anillos en Digital, veta y bisel en Madera
+// Adornos de cada estilo: mitad terracota y anillos dorados en Astro, anillos en Digital, veta y bisel en Madera
+const rayos='<circle cy="-190" r="17" fill="var(--sky)"/><g stroke="var(--sun)" stroke-width="2.6" stroke-linecap="round">'+Array.from({length:12},(_,i)=>{const a=i*30,l=i%2?20:23;return`<path d="M${16*S(a)} ${-190-16*C(a)}L${l*S(a)} ${-190-l*C(a)}"/>`}).join('')+'</g>';
 const veta=Array.from({length:23},(_,i)=>{const x=-176+i*16+5*Math.sin(i*2.3),b=7*Math.sin(i*1.7);return`<path d="M${x} -176C${x+b} -70 ${x-b*1.6} 60 ${x+b*.6} 176" stroke-width="${1+(i*7%4)*.7}" stroke-opacity="${.13+(i*5%4)*.05}"/>`}).join('');
 const anillo=(r,o,w=1)=>`<circle r="${r}" fill="none" stroke="var(--cut)" stroke-opacity="${o}" stroke-width="${w}"/>`;
 function deco(id){
-  if(st.est==='digital')return anillo(168,.55)+anillo(138,.45)+anillo(84,.2)+`<path d="M0 -138V166" stroke="var(--cut)" stroke-opacity=".25" stroke-dasharray="4 5"/>`;
-  if(st.est==='madera')return`<g clip-path="url(#${id})" fill="none" stroke="#7a4a1f">${veta}</g>`+anillo(169,.28,7)+anillo(138,.4);
+  if(st.tema==='astro')return`<path clip-path="url(#${id})" d="M0 -180H180V180H0Z" fill="#b5432a"/><path d="M0 -137V170" stroke="var(--cut)" stroke-opacity=".6" stroke-width="1.5"/>`+anillo(170,.9,4)+anillo(138,.7,1.8)+anillo(84,.45,1.4);
+  if(st.tema==='digital')return anillo(168,.55)+anillo(138,.45)+anillo(84,.2)+`<path d="M0 -138V166" stroke="var(--cut)" stroke-opacity=".25" stroke-dasharray="4 5"/>`;
+  if(st.tema==='madera')return`<g clip-path="url(#${id})" fill="none" stroke="#7a4a1f">${veta}</g>`+anillo(169,.28,7)+anillo(138,.4);
   return'';
 }
 // Carátula: v es la dirección del sol vista desde ella (x derecha, y arriba, z hacia fuera)
@@ -161,7 +164,7 @@ function face(v,lat,id,rot=0,extra=''){
     else{const n=q/4,[i,j]=rim(128)(a),[l,m]=rim(152)(a);g+=`<path d="M0 ${O}L${i} ${j}" stroke="var(--cut)" stroke-opacity=".55"/><text x="${l}" y="${m}">${n>12?n-12:n}</text>`}}
   if(ok){const a=Math.atan2(tx,ty),[x,y]=rim(168)(a);h=12+Math.atan2(Math.sin(a)/S(lat),Math.cos(a))/R/15;g+=`<path d="M0 ${O}L${x} ${y}" stroke="var(--mark)" stroke-width="2.5"/>`}
   g+=`<path d="M-4 ${O}L4 ${O}L3 ${O-G}L-3 ${O-G}Z" fill="var(--gn)" stroke="var(--gn2)"/><circle cy="${O}" r="5" fill="var(--gn2)"/>${extra}`;
-  if(v.z>-.015)g+=`<g transform="rotate(${Math.atan2(v.x,v.y)/R})"><circle cy="-188" r="15" fill="var(--sun)" stroke="#fff" stroke-width="2"/></g>`;
+  if(v.z>-.015)g+=`<g transform="rotate(${Math.atan2(v.x,v.y)/R})">${st.tema==='astro'?rayos+'<circle cy="-190" r="12" fill="var(--sun)" stroke="var(--sky)" stroke-width="2.5"/>':'<circle cy="-188" r="15" fill="var(--sun)" stroke="#fff" stroke-width="2"/>'}</g>`;
   return{svg:g+'</g>',h};
 }
 const N='<text class="n" y="-192">N</text>';
@@ -170,7 +173,7 @@ function draw(){
   if(st.live)Object.assign(st,nowIn(c));
   const s=sun(st.date,st.min,c),d=day(st.date,c),ok=s.alt>1,isUp=s.alt>-.833;
   document.documentElement.className=!isUp?'night':s.alt<10?'low':'';
-  document.documentElement.dataset.est=st.est;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===st.est));
+  document.documentElement.dataset.est=st.tema;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===st.tema));
   const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=getComputedStyle(document.documentElement).getPropertyValue('--sky').trim();
   $('dial').innerHTML=face({x:s.ea,y:s.no,z:s.up},lat,'cp',0,N).svg;
   $('solar').textContent=ok?hm(s.solar):'Sin sombra';
@@ -187,7 +190,7 @@ function draw(){
 }
 const stop=()=>{clearInterval(playing);playing=0};
 $('city').innerHTML=cities.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.est=b.dataset.e;try{localStorage.setItem('reloj-estilo',st.est)}catch{}draw()});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.tema=b.dataset.e;try{localStorage.setItem('reloj-tema',st.tema)}catch{}draw()});
 $('f').onsubmit=e=>e.preventDefault();
 $('min').oninput=e=>{stop();st.live=false;st.min=+e.target.value;draw()};
 $('date').onchange=e=>{if(e.target.value){st.live=false;st.date=e.target.value}draw()};
@@ -222,10 +225,10 @@ function fisico(){
     const{n,u}=sen,e=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]],D=c[4];
     const dev=(x,y,z)=>{const X=x*C(D)-y*S(D),Y=x*S(D)+y*C(D);return[0,1,2].map(i=>X*e[i]+Y*n[i]+z*u[i])};
     const no=dev(0,1,0),th=Math.atan2(no[0],no[1])/R,tilt=Math.acos(Math.max(-1,Math.min(1,u[2])))/R,g=Math.round(Math.abs(th));
-    if($('fa').checked){f=face(v,c[1],'cf',th,N);t='La carátula ya apunta al norte. Lee la hora donde llega la línea roja.'}
+    if($('fa').checked){f=face(v,c[1],'cf',th,N);t='La carátula ya apunta al norte. Lee la hora donde llega la línea de lectura.'}
     else{const q=dev(v.x,v.y,v.z);v={x:q[0],y:q[1],z:q[2]};
       f=face(v,c[1],'cf',0,`<path d="M-9 -204L9 -204L0 -190Z" fill="var(--ink)"/><g transform="rotate(${th})"><path d="M0 -188L-11 -160L11 -160Z" fill="var(--mark)" stroke="#fff" stroke-width="1.5"/></g>`);
-      t=g>4?`Gira el celular ${g}° a la ${th>0?'derecha':'izquierda'} hasta que la aguja roja llegue arriba.`:'Alineado. Lee la hora donde llega la línea roja.'}
+      t=g>4?`Gira el celular ${g}° a la ${th>0?'derecha':'izquierda'} hasta que la aguja llegue arriba.`:'Alineado. Lee la hora donde llega la línea de lectura.'}
     if(tilt>5)t=`Primero nivélalo: centra la burbuja. Está inclinado ${Math.round(tilt)}°.`;
     if(screen.orientation&&screen.orientation.angle)t='Pon la pantalla en posición vertical para que la brújula coincida.';
   }else{
@@ -257,8 +260,8 @@ $('fx').onclose=()=>{evs.forEach(e=>removeEventListener(e,onO));clearTimeout(wai
 $('fa').onchange=fisico;
 $('fn').onclick=()=>{if(st.live){st.live=false;st.min=600}else st.live=true;draw();fisico()};
 setInterval(()=>{if(modo!=='brujula')fisico()},5000);
-const start=x=>{try{const k=+localStorage.getItem('reloj-ciudad');if(cities[k])st.city=k;const e=localStorage.getItem('reloj-estilo');if(estilos.includes(e))st.est=e}catch{}
-  if(x&&cities[x.city]&&x.date)Object.assign(st,x);if(!estilos.includes(st.est))st.est='clasico';draw()};
+const start=x=>{try{const k=+localStorage.getItem('reloj-ciudad');if(cities[k])st.city=k;const e=localStorage.getItem('reloj-tema');if(estilos.includes(e))st.tema=e}catch{}
+  if(x&&cities[x.city]&&x.date)Object.assign(st,x);if(!estilos.includes(st.tema))st.tema='astro';draw()};
 if('serviceWorker'in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st}));
 hot?.ready?hot.ready(start):start(hot?.data);
