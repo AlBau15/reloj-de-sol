@@ -1,7 +1,7 @@
 // Guarda la app en el celular para que abra sin internet.
 // Muestra primero la copia guardada y baja la versión nueva para la siguiente vez.
-const CAJA = 'reloj-de-sol-1';
-const BASE = ['./', 'manifest.webmanifest', 'apple-touch-icon.png', 'icono-192.png', 'icono-512.png', 'favicon-48.png'];
+const CAJA = 'reloj-de-sol-2';
+const BASE = ['./', 'manifest.webmanifest', 'apple-touch-icon.png?v=2', 'icono-192.png?v=2', 'icono-512.png?v=2', 'favicon-48.png?v=2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CAJA).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));
